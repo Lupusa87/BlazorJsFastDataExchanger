@@ -1,5 +1,23 @@
 # Blazor Js Fast Data Exchanger
 
+> [!WARNING]
+> **This library is deprecated and no longer maintained.**
+> It targets .NET 5 and relies on `IJSUnmarshalledRuntime`, which Microsoft has made obsolete. Do not use it in new projects or with .NET 9 and later.
+
+Blazor now has fast data transfer built in. Use these features instead:
+
+| This library | Built-in replacement |
+|---|---|
+| `SetBinaryData`, `GetBinaryData` | [`byte[]` in standard JS interop](https://learn.microsoft.com/aspnet/core/blazor/javascript-interoperability/call-javascript-from-dotnet), without Base64 (.NET 6+) |
+| `SetStringData`, `GetStringData` | [`[JSImport]` / `[JSExport]`](https://learn.microsoft.com/aspnet/core/blazor/javascript-interoperability/import-export-interop), WebAssembly only (.NET 7+) |
+| `LoadByPortionsAsync` | [`IJSStreamReference`](https://learn.microsoft.com/aspnet/core/blazor/javascript-interoperability/call-dotnet-from-javascript) (.NET 6+), or [`InputFile`](https://learn.microsoft.com/aspnet/core/blazor/file-uploads) for files the user selects (.NET 5+) |
+
+**Still using this package?** Create a new `BJSFDEBinaryInfo` for each `LoadByPortionsAsync()` call. A reused object keeps its old position and can return incomplete data.
+
+The original documentation is below, for reference.
+
+---
+
 ![](https://placehold.it/15/4747d1/000000?text=+) 
 If you like my blazor works and want to see more open sourced repos please support me with [paypal donation](https://www.paypal.me/VakhtangiAbashidze/10)
 ![](https://placehold.it/15/4747d1/000000?text=+) 
@@ -77,7 +95,6 @@ There should be also referenced small helper [repo](https://github.com/Lupusa87/
 **Hope you will find this helpful.**
 
 ![](https://placehold.it/15/ffffff/000000?text=+)  
-**PRs are velcome.**
 
 
 ![image](https://raw.githubusercontent.com/Lupusa87/BlazorJsFastDataExchanger/master/fast.png)
